@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Simulaciones Educativas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4A49C7',
+                        'primary-light': '#7B7AE5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #5D5CDE 0%, #7B7AE5 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(93, 92, 222, 0.2);
+        }
+        .pattern {
+            background-image: radial-gradient(circle at 25px 25px, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+    <!-- Dark mode support -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Header -->
+    <header class="gradient-bg pattern relative overflow-hidden">
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <div class="text-center text-white">
+                <div class="mb-6">
+                    <i class="fas fa-atom text-6xl mb-4 animate-pulse"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-in">
+                    Centro de Simulaciones Educativas
+                </h1>
+                <p class="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto">
+                    Explora, aprende y practica con nuestras simulaciones interactivas
+                </p>
+                <div class="mt-8">
+                    <div class="inline-flex items-center bg-white bg-opacity-20 rounded-full px-6 py-3 backdrop-blur-sm">
+                        <i class="fas fa-users mr-2"></i>
+                        <span class="font-semibold">Para estudiantes y educadores</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 dark:from-gray-900 to-transparent"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Mathematics Section -->
+        <section class="mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+                    <i class="fas fa-calculator text-primary mr-3"></i>
+                    Matemáticas
+                </h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
+                    Desarrolla tus habilidades matemáticas con simulaciones prácticas y divertidas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Presupuesto Viaje Escolar -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-white">
+                        <i class="fas fa-bus text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Presupuesto de Viaje Escolar</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Planifica tu aventura al Museo El Laberinto calculando costos de transporte, entradas y comida.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 15-20 min
+                            </span>
+                            <a href="viaje_escolar.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jardín Matemático -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
+                        <i class="fas fa-seedling text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">El Jardín Matemático</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Aplica geometría y álgebra para diseñar un jardín y calcular su presupuesto completo.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 10-15 min
+                            </span>
+                            <a href="Simulador_de_Costos.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regla de Signos -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-6 text-white">
+                        <i class="fas fa-plus-minus text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Regla de los Signos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Descubre cómo interactúan las fuerzas positivas y negativas en matemáticas.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 10-15 min
+                            </span>
+                            <a href="REGLAEXPLOSION.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jerarquía de Operaciones -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white">
+                        <i class="fas fa-sort-numeric-up text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Jerarquía de Operaciones</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Aprende el orden correcto para resolver expresiones matemáticas complejas.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 15-20 min
+                            </span>
+                            <a href="jerarquiadeoperaciones.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulador de Jerarquía -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-6 text-white">
+                        <i class="fas fa-calculator text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Simulador de Jerarquía</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Observa paso a paso cómo se resuelven operaciones siguiendo el orden correcto.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 10-15 min
+                            </span>
+                            <a href="EXPLICACIONJERARQUIA.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logic Section -->
+        <section class="mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+                    <i class="fas fa-brain text-primary mr-3"></i>
+                    Lógica y Razonamiento
+                </h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
+                    Fortalece tu pensamiento lógico con simulaciones interactivas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Compuertas Lógicas -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-teal-500 to-teal-600 p-6 text-white">
+                        <i class="fas fa-microchip text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Compuertas Lógicas</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Explora proposiciones y conectores lógicos de forma interactiva y visual.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 20-25 min
+                            </span>
+                            <a href="simulado_tablas_de_verdad.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conectores Lógicos -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 p-6 text-white">
+                        <i class="fas fa-link text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Conectores Lógicos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Aprende lógica matemática de manera divertida e interactiva con ejercicios.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 25-30 min
+                            </span>
+                            <a href="SIMULACION CONECTORES Y TABLAS DE VERDAD.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desafío de Argumentos -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg card-hover overflow-hidden">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 text-white">
+                        <i class="fas fa-gamepad text-3xl mb-3"></i>
+                        <h3 class="text-xl font-bold">Desafío de Argumentos</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Juego educativo para distinguir entre argumentos deductivos e inductivos.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-clock mr-1"></i> 15-20 min
+                            </span>
+                            <a href="DESAFIO_DE_ARGUMENTOS.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg transition-colors">
+                                Iniciar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-12 shadow-lg">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+                    ¿Por qué usar nuestras simulaciones?
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mouse-pointer text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Interactivo</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Aprende tocando, experimentando y viendo resultados en tiempo real.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Responsive</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Funciona perfectamente en computadoras, tablets y teléfonos móviles.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Educativo</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Diseñado por educadores para reforzar conceptos clave del aprendizaje.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="mb-6">
+                    <i class="fas fa-atom text-4xl text-primary"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Centro de Simulaciones Educativas</h3>
+                <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+                    Transformando la educación a través de experiencias interactivas que hacen el aprendizaje más efectivo y divertido.
+                </p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fas fa-question-circle text-2xl"></i>
+                    </a>
+                </div>
+                <div class="mt-8 pt-8 border-t border-gray-700">
+                    <p class="text-gray-400">
+                        © 2024 Centro de Simulaciones Educativas. Diseñado para el aprendizaje.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
